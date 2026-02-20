@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>RYXXMARKET</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f3c88,#1e5bd8);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    padding:20px 0;
+}
+
+.products{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    position:relative;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.discount{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:red;
+    color:white;
+    padding:5px 8px;
+    font-size:12px;
+    font-weight:bold;
+    border-radius:5px;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.content{
+    padding:15px;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:gray;
+    font-size:14px;
+}
+
+.new-price{
+    font-size:18px;
+    font-weight:bold;
+    color:#0f3c88;
+}
+
+button{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    background:#25D366;
+    border:none;
+    color:white;
+    font-weight:bold;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>RYXXMARKET</h1>
+
+<div class="products">
+
+<!-- PRODUK 1 -->
+<div class="card">
+    <div class="discount">60%</div>
+    <img src="produk1.jpg">
+    <div class="content">
+        <h3>CALON FANNY</h3>
+        <div class="old-price">Rp 9.999.000</div>
+        <div class="new-price">Rp 3.999.000</div>
+        <button onclick="order('CALON FANNY','3999000')">
+        Beli Sekarang
+        </button>
+    </div>
+</div>
+
+<!-- PRODUK 2 -->
+<div class="card">
+    <div class="discount">50%</div>
+    <img src="produk2.jpg">
+    <div class="content">
+        <h3>GUSION KOF</h3>
+        <div class="old-price">Rp 5.000.000</div>
+        <div class="new-price">Rp 2.469.000</div>
+        <button onclick="order('GUSION KOF','2469000')">
+        Beli Sekarang
+        </button>
+    </div>
+</div>
+
+</div>
+
+<script>
+function order(title, price){
+    const phone = "6283124410959"; // GANTI NOMOR KAMU
+    const message =
+`Halo RYXXMARKET 👋
+Saya ingin membeli:
+
+Produk: ${title}
+Harga: Rp ${parseInt(price).toLocaleString()}
+
+Masih tersedia?`;
+
+    window.location.href =
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+</script>
+
+</body>
+</html>
+<div class="card">
+   ...
+</div>
